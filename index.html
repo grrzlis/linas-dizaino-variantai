@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svečių namai „Linas“ — 3 dizaino variantai peržiūrai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .bar {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      height: 34px;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: #38bdf8; color: #fff; }
+    .tab.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vp-btn {
+      border: 1px solid #475569;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .vp-btn.active {
+      background: #334155;
+      color: #fff;
+      border-color: #64748b;
+    }
+    .open-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56,189,248,0.35);
+    }
+    .open-link:hover { background: rgba(56,189,248,0.1); }
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      background: #0b1120;
+      padding: 0;
+    }
+    .stage.mobile { padding: 20px; }
+    iframe {
+      width: 100%;
+      height: calc(100vh - 64px);
+      border: none;
+      background: #fff;
+      transition: width 0.2s ease, border-radius 0.2s ease;
+    }
+    .stage.mobile iframe {
+      width: 390px;
+      height: calc(100vh - 104px);
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      border: 6px solid #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="brand">
+      <img src="assets/logo-linas.png" alt="Svečių namai Linas" />
+      <div>
+        <div class="brand-title">linassveciunamai.lt — 3 dizaino kryptys</div>
+        <div class="brand-sub">Pasirinkite variantą ir patikrinkite kompiuterio bei telefono vaizdą</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-src="variantas-1-ramus-linas.html">1. Šiltas Lino Jaukumas</button>
+      <button class="tab" data-src="variantas-2-klasika-alytus.html">2. Klasikinė Elegancija</button>
+      <button class="tab" data-src="variantas-3-modernus-komfortas.html">3. Šiuolaikinis Patogumas</button>
+    </div>
+
+    <div class="controls">
+      <button class="vp-btn active" data-mode="desktop">Kompiuteris</button>
+      <button class="vp-btn" data-mode="mobile">Telefonas (390px)</button>
+      <a id="openTab" class="open-link" href="variantas-1-ramus-linas.html" target="_blank">Atidaryti atskirai ↗</a>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <iframe id="preview" src="variantas-1-ramus-linas.html" title="Dizaino peržiūra"></iframe>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const vpBtns = document.querySelectorAll('.vp-btn');
+    const iframe = document.getElementById('preview');
+    const stage = document.getElementById('stage');
+    const openTab = document.getElementById('openTab');
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        iframe.src = btn.dataset.src;
+        openTab.href = btn.dataset.src;
+      });
+    });
+
+    vpBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        vpBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        stage.classList.toggle('mobile', btn.dataset.mode === 'mobile');
+      });
+    });
+  </script>
+</body>
+</html>

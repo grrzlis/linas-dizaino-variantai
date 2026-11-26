@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svečių namai „Linas“ Alytuje ★★★ | Klasikinė nakvynė ir poilsis</title>
+  <meta name="description" content="3 žvaigždučių svečių namai „Linas“ Alytaus senamiestyje, Senoji g. 2. Patogūs numeriai nuo 30 €, sauna, šildomas baseinas ir nemokama rakinama automobilių aikštelė." />
+  <meta property="og:title" content="Svečių namai „Linas“ Alytuje ★★★" />
+  <meta property="og:image" content="assets/fasadas-hero.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #163a6b;
+      --navy-deep: #0e2647;
+      --sky: #0090d4;
+      --gold: #c89b3c;
+      --bg: #ffffff;
+      --bg-soft: #f4f7fa;
+      --text: #1e293b;
+      --muted: #556274;
+      --border: #dfe6ef;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-family: 'Lora', Georgia, serif;
+      color: var(--navy-deep);
+      line-height: 1.2;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+    .logo img { height: 50px; }
+    nav { display: flex; align-items: center; gap: 26px; }
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy-deep);
+    }
+    nav a:hover { color: var(--sky); }
+    .phone-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sky);
+      color: #fff !important;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .phone-cta:hover { background: var(--navy); }
+    .mobile-call { display: none; }
+
+    /* Full-bleed Hero */
+    .hero {
+      position: relative;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      background: url('assets/fasadas-hero.jpg') center/cover no-repeat;
+      color: #fff;
+      padding: 84px 0 110px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(14, 38, 71, 0.88) 0%, rgba(14, 38, 71, 0.62) 55%, rgba(14, 38, 71, 0.25) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+    .stars-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .stars-pill span { color: #fbbf24; letter-spacing: 2px; }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(36px, 4.6vw, 54px);
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: #e2e8f0;
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-white {
+      background: #fff;
+      color: var(--navy-deep);
+      padding: 13px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.6);
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+    /* Quick booking bar overlapping hero */
+    .quick-bar-wrap {
+      margin-top: -54px;
+      position: relative;
+      z-index: 10;
+    }
+    .quick-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 45px rgba(14, 38, 71, 0.12);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 16px;
+      align-items: end;
+    }
+    .qb-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .qb-field input, .qb-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .btn-sky {
+      background: var(--sky);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-sky:hover { background: var(--navy); }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .sec-title {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+    .sec-title .tag {
+      color: var(--sky);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .sec-title h2 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 12px; }
+    .sec-title p { color: var(--muted); font-size: 15px; }
+
+    /* Rooms 2-col horizontal cards */
+    .rooms-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .room-row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .room-row:hover { box-shadow: 0 12px 30px rgba(14,38,71,0.09); }
+    .room-row img {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      object-fit: cover;
+    }
+    .room-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .room-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .room-top h3 { font-size: 20px; }
+    .room-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--sky);
+      white-space: nowrap;
+    }
+    .room-meta {
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .room-info p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .room-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .room-link:hover { color: var(--sky); }
+
+    /* Dark navy courtyard band */
+    .courtyard-band {
+      background: var(--navy-deep);
+      color: #e2e8f0;
+    }
+    .courtyard-band h2 { color: #fff; }
+    .courtyard-band .sec-title p { color: #cbd5e1; }
+    .gallery-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .gallery-3 img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,0.12);
+    }
+    .amenity-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .amenity-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .amenity-box strong {
+      display: block;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .amenity-box span { font-size: 13px; color: #cbd5e1; }
+
+    /* Reservation & Contacts */
+    .bg-soft { background: var(--bg-soft); }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .full { grid-column: span 2; }
+    .panel label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy-deep);
+    }
+    .panel input, .panel select, .panel textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .info-block { margin-bottom: 22px; }
+    .info-block h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+    .info-block a {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      text-decoration: none;
+    }
+    .success-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    footer {
+      background: #0a1b33;
+      color: #94a3b8;
+      padding: 32px 0;
+      font-size: 13px;
+      text-align: center;
+    }
+    footer a { color: #e2e8f0; text-decoration: none; }
+
+    @media (max-width: 960px) {
+      .quick-bar { grid-template-columns: 1fr 1fr; }
+      .rooms-list, .two-col { grid-template-columns: 1fr; }
+      .amenity-strip { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+      .mobile-call { display: inline-flex; }
+    }
+    @media (max-width: 620px) {
+      .room-row { grid-template-columns: 1fr; }
+      .gallery-3, .quick-bar, .form-grid, .amenity-strip { grid-template-columns: 1fr; }
+      .full { grid-column: span 1; }
+      .quick-bar-wrap { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo"><img src="assets/logo-linas.png" alt="Svečių namai Linas" /></a>
+      <nav>
+        <a href="#kambariai">Kambariai ir kainos</a>
+        <a href="#poilsis">Poilsis</a>
+        <a href="#rezervacija">Rezervacija</a>
+        <a href="#kontaktai">Kontaktai</a>
+        <a href="tel:+37068265950" class="phone-cta">☎ +370 682 65950</a>
+      </nav>
+      <a href="tel:+37068265950" class="phone-cta mobile-call">☎ Skambinti</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="stars-pill"><span>★★★</span> Alytaus senamiestis · Senoji g. 2</div>
+        <h1>Svečių namai „Linas“ — patogi nakvynė ir ramybė Alytuje</h1>
+        <p>Trijų žvaigždučių svetingumas keliaujantiems darbo reikalais ir poilsiaujantiems su šeima. Kambariai nuo 30 €, privati sauna, šildomas kiemo baseinas ir rakinama automobilių aikštelė.</p>
+        <div class="hero-btns">
+          <a href="#rezervacija" class="btn-white">Rezervuoti internetu</a>
+          <a href="tel:+37068265950" class="btn-ghost">Skambinti +370 682 65950</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container quick-bar-wrap">
+    <div class="quick-bar">
+      <div class="qb-field">
+        <label for="q-in">Atvykimas (nuo 14:00)</label>
+        <input id="q-in" type="date" />
+      </div>
+      <div class="qb-field">
+        <label for="q-out">Išvykimas (iki 12:00)</label>
+        <input id="q-out" type="date" />
+      </div>
+      <div class="qb-field">
+        <label for="q-room">Kambario tipas</label>
+        <select id="q-room">
+          <option value="Vienvietis">Vienvietis — 30 €</option>
+          <option value="Dvivietis">Dvivietis — 39 €</option>
+          <option value="Dviejų lovų">Dviejų lovų — 39 €</option>
+          <option value="Dvivietis su sauna">Dvivietis su sauna — 49 €</option>
+          <option value="Trivietis">Trivietis — 49 €</option>
+          <option value="Liuksas">Liukso numeris — 59 €</option>
+        </select>
+      </div>
+      <button class="btn-sky" id="quickGo">Tęsti rezervaciją →</button>
+    </div>
+  </div>
+
+  <section id="kambariai">
+    <div class="container">
+      <div class="sec-title">
+        <span class="tag">Apgyvendinimas</span>
+        <h2>Kambariai ir kainoraštis</h2>
+        <p>Visuose kambariuose: privatus vonios kambarys, TV, šaldytuvas, mikrobangų krosnelė ir nemokamas spartusis Wi-Fi.</p>
+      </div>
+
+      <div class="rooms-list">
+        <article class="room-row">
+          <img src="assets/room-vienvietis.jpg" alt="Vienvietis kambarys" loading="lazy" />
+          <div class="room-info">
+            <div>
+              <div class="room-top"><h3>Vienvietis</h3><span class="room-price">30 €</span></div>
+              <div class="room-meta">17 m² · 1 asm. · 1 viengulė lova</div>
+              <p>Šviesus numeris su televizoriumi, šaldytuvu ir privačiu dušu. Puikiai tinka komandiruotėms.</p>
+            </div>
+            <a href="#rezervacija" class="room-link" data-room="Vienvietis">Rezervuoti šį kambarį →</a>
+          </div>
+        </article>
+
+        <article class="room-row">
+          <img src="assets/room-dvivietis.jpg" alt="Dvivietis kambarys" loading="lazy" />
+          <div class="room-info">
+            <div>
+              <div class="room-top"><h3>Dvivietis</h3><span class="room-price">39 €</span></div>
+              <div class="room-meta">25 m² · 1–2 asm. · 1 dvigulė lova</div>
+              <p>Jaukus, erdvus numeris su šviesia kilimine danga ir privačiu vonios kambariu.</p>
+            </div>
+            <a href="#rezervacija" class="room-link" data-room="Dvivietis">Rezervuoti šį kambarį →</a>
+          </div>
+        </article>
+
+        <article class="room-row">
+          <img src="assets/room-dvieju-lovu.jpg" alt="Dviejų lovų kambarys" loading="lazy" />
+          <div class="room-info">
+            <div>
+              <div class="room-top"><h3>Dviejų lovų</h3><span class="room-price">39 €</span></div>
+              <div class="room-meta">18 m² · 1–2 asm. · 2 viengulės lovos</div>
+              <p>Šviesus pastelinių spalvų kambarys su dviem atskiromis lovomis ir privačiu dušu.</p>
+            </div>
+            <a href="#rezervacija" class="room-link" data-room="Dviejų lovų">Rezervuoti šį kambarį →</a>
+          </div>
+        </article>
+
+        <article class="room-row">
+          <img src="assets/room-sauna.jpg" alt="Dvivietis numeris su sauna" loading="lazy" />
+          <div class="room-info">
+            <div>
+              <div class="room-top"><h3>Dvivietis su sauna</h3><span class="room-price">49 €</span></div>
+              <div class="room-meta">30 m² · 1–2 asm. · Privati pirtis-sauna</div>
+              <p>Mediniais baldais apstatytas numeris su jame įrengta privačia sauna poilsiui bet kuriuo metų laiku.</p>
+            </div>
+            <a href="#rezervacija" class="room-link" data-room="Dvivietis su sauna">Rezervuoti šį kambarį →</a>
+          </div>
+        </article>
+
+        <article class="room-row">
+          <img src="assets/room-trivietis.jpg" alt="Trivietis kambarys" loading="lazy" />
+          <div class="room-info">
+            <div>
+              <div class="room-top"><h3>Trivietis</h3><span class="room-price">49 €</span></div>
+              <div class="room-meta">22 m² · 1–3 asm. · 3 viengulės lovos</div>
+              <p>Patogus numeris žemutiniame aukšte su šalia esančia virtuve ir privačiu vonios kambariu.</p>
+            </div>
+            <a href="#rezervacija" class="room-link" data-room="Trivietis">Rezervuoti šį kambarį →</a>
+          </div>
+        </article>
+
+        <article class="room-row">
+          <img src="assets/room-liuksas.jpg" alt="Liukso numeris" loading="lazy" />
+          <div class="room-info">
+            <div>
+              <div class="room-top"><h3>Liukso numeris</h3><span class="room-price">59 €</span></div>
+              <div class="room-meta">30 m² · 2 kambariai · 1–3 asm.</div>
+              <p>Svetainė su sofa-lova ir atskiras miegamasis (dvigulė + viengulė lova) erdviai viešnagei.</p>
+            </div>
+            <a href="#rezervacija" class="room-link" data-room="Liuksas">Rezervuoti šį kambarį →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="poilsis" class="courtyard-band">
+    <div class="container">
+      <div class="sec-title">
+        <span class="tag" style="color:#7dd3fc;">Poilsis vidiniame kiemelyje</span>
+        <h2>Mažoji poilsio oazė miesto širdyje</h2>
+        <p>Uždaras, tylus kiemelis be gatvės triukšmo — šildomas baseinas su masažinėmis srovėmis, pavėsinė, kepsninė ir žaidimų erdvė vaikams.</p>
+      </div>
+
+      <div class="gallery-3">
+        <img src="assets/poilsis-baseinas.jpg" alt="Šildomas baseinas" loading="lazy" />
+        <img src="assets/poilsis-kiemelis.jpg" alt="Žydintis kiemelis" loading="lazy" />
+        <img src="assets/poilsis-pavesine.jpg" alt="Pavėsinė ir poilsio zona" loading="lazy" />
+      </div>
+
+      <div class="amenity-strip">
+        <div class="amenity-box"><strong>Baseinas ir gultai</strong><span>Saulės kolektoriais šildomas vanduo, masažinės srovės</span></div>
+        <div class="amenity-box"><strong>Pavėsinė ir židinys</strong><span>Vieta išsikepti šašlykus ar kepsnius ramioje aplinkoje</span></div>
+        <div class="amenity-box"><strong>Vaikų zona</strong><span>Batutas, sūpynės, čiuožykla ir smėliadėžė mažiesiems</span></div>
+        <div class="amenity-box"><strong>Pusryčiai ir paslaugos</strong><span>Angliški pusryčiai, skalbimas, lyginimas, bagažo saugojimas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rezervacija" class="bg-soft">
+    <div class="container two-col">
+      <div class="panel">
+        <h2 style="font-size:28px; margin-bottom:18px;">Rezervacijos užklausa</h2>
+        <form id="bookingForm">
+          <div class="form-grid">
+            <div><label for="f-name">Vardas, pavardė *</label><input id="f-name" required placeholder="Jūsų vardas" /></div>
+            <div><label for="f-phone">Telefonas *</label><input id="f-phone" type="tel" required placeholder="+370 6XX XXXXX" /></div>
+            <div><label for="f-email">El. paštas *</label><input id="f-email" type="email" required placeholder="el@pastas.lt" /></div>
+            <div>
+              <label for="f-room">Kambario tipas *</label>
+              <select id="f-room">
+                <option value="Vienvietis">Vienvietis (30 €)</option>
+                <option value="Dvivietis">Dvivietis (39 €)</option>
+                <option value="Dviejų lovų">Dviejų lovų (39 €)</option>
+                <option value="Dvivietis su sauna">Dvivietis su sauna (49 €)</option>
+                <option value="Trivietis">Trivietis (49 €)</option>
+                <option value="Liuksas">Liukso numeris (59 €)</option>
+              </select>
+            </div>
+            <div><label for="f-in">Atvykimo data</label><input id="f-in" type="date" /></div>
+            <div><label for="f-out">Išvykimo data</label><input id="f-out" type="date" /></div>
+            <div>
+              <label for="f-pay">Apmokėjimo būdas</label>
+              <select id="f-pay">
+                <option>Banko kortelė</option>
+                <option>Grynais</option>
+                <option>Bankinis pavedimas</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-conf">Patvirtinimas</label>
+              <select id="f-conf">
+                <option>Telefonu</option>
+                <option>El. paštu</option>
+              </select>
+            </div>
+            <div class="full"><label for="f-note">Pastabos</label><textarea id="f-note" rows="3" placeholder="Papildomi pageidavimai..."></textarea></div>
+          </div>
+          <button type="submit" class="btn-sky" style="margin-top:16px; width:100%;">Siųsti užklausą</button>
+          <div class="success-msg" id="successMsg">Ačiū! Tai dizaino peržiūra — galutinėje svetainėje užklausa bus išsiųsta į info@linassveciunamai.lt.</div>
+        </form>
+      </div>
+
+      <div class="panel" id="kontaktai">
+        <h2 style="font-size:28px; margin-bottom:20px;">Kontaktai ir tvarka</h2>
+        <div class="info-block">
+          <h4>Telefonas</h4>
+          <a href="tel:+37068265950">+370 682 65950</a>
+        </div>
+        <div class="info-block">
+          <h4>El. paštas</h4>
+          <a href="mailto:info@linassveciunamai.lt" style="font-size:16px;">info@linassveciunamai.lt</a>
+        </div>
+        <div class="info-block">
+          <h4>Adresas</h4>
+          <p style="font-size:15px; font-weight:600; color:var(--navy-deep);">Senoji g. 2, LT-62121 Alytus</p>
+          <p style="font-size:13px; color:var(--muted);">Nemokama rakinama automobilių aikštelė vidiniame kieme.</p>
+        </div>
+        <div class="info-block" style="border-top:1px solid var(--border); padding-top:16px;">
+          <h4>Atvykimas ir išvykimas</h4>
+          <p style="font-size:13px; color:var(--muted);">Atvykimas nuo 14:00 val., išvykimas iki 12:00 val. Vėlyvas išvykimas iki 18:00 val. — 50 % paros kainos.</p>
+        </div>
+        <div class="info-block" style="border-top:1px solid var(--border); padding-top:16px; margin-bottom:0;">
+          <h4>Grožio salonas „Lėja“ (Pulko g. 34, Alytus)</h4>
+          <p style="font-size:13px; color:var(--muted);">Kirpėjos: Birutė (+370 650 93702), Irena (+370 614 78822), Laima (+370 686 90772). Kosmetologė Aistė (+370 682 65956). Manikiūrininkė Vilma (+370 686 87818).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Svečių namai „Linas“ (UAB „Ūdra“) · Senoji g. 2, LT-62121 Alytus · <a href="tel:+37068265950">+370 682 65950</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('quickGo').addEventListener('click', () => {
+      document.getElementById('f-in').value = document.getElementById('q-in').value;
+      document.getElementById('f-out').value = document.getElementById('q-out').value;
+      document.getElementById('f-room').value = document.getElementById('q-room').value;
+      document.getElementById('rezervacija').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.querySelectorAll('.room-link').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('f-room').value = a.dataset.room;
+      });
+    });
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
