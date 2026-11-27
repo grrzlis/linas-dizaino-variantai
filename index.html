@@ -332,58 +332,91 @@
       color: var(--sky);
     }
 
-    /* 3-photo sliding strip */
+    /* Accordion 3-4 photo sliding gallery (Senas namas inspired) */
     .strip-wrap {
       position: relative;
       margin-bottom: 18px;
     }
     .photo-strip {
       display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-    .photo-strip::-webkit-scrollbar { display: none; }
-    .photo-slide {
-      flex: 0 0 calc((100% - 28px) / 3);
-      scroll-snap-align: start;
-      border-radius: 14px;
+      gap: 0;
+      height: 390px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--soft);
-      cursor: zoom-in;
+    }
+    .photo-slide {
       position: relative;
+      flex: 1 1 0%;
+      min-width: 0;
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: -8px 0 22px rgba(18, 36, 62, 0.22);
+    }
+    .photo-slide:first-child { box-shadow: none; }
+    .photo-slide.active {
+      flex: 4.5 1 0%;
+      cursor: zoom-in;
     }
     .photo-slide img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.65s ease, filter 0.45s ease;
+      filter: brightness(0.86);
     }
-    .photo-slide:hover img { transform: scale(1.04); }
+    .photo-slide.active img {
+      filter: brightness(1);
+    }
+    .photo-slide:hover img {
+      filter: brightness(0.98);
+    }
+    .photo-slide::after {
+      content: attr(data-caption);
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      background: rgba(18, 36, 62, 0.72);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .photo-slide.active::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .strip-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.88);
       color: var(--navy);
       font-size: 18px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 14px rgba(18, 36, 62, 0.16);
       z-index: 5;
+      transition: background 0.18s, color 0.18s;
     }
     .strip-nav:hover { background: var(--navy); color: #fff; }
-    .strip-nav.prev { left: 10px; }
-    .strip-nav.next { right: 10px; }
+    .strip-nav.prev { left: 12px; }
+    .strip-nav.next { right: 12px; }
 
     .room-foot {
       display: flex;
@@ -716,7 +749,25 @@
       .mobile-call { display: inline-flex; }
     }
     @media (max-width: 720px) {
-      .photo-slide { flex: 0 0 82%; }
+      .photo-strip {
+        height: 250px;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        border: none;
+        background: transparent;
+        border-radius: 0;
+      }
+      .photo-strip::-webkit-scrollbar { display: none; }
+      .photo-slide, .photo-slide.active {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+        border-radius: 14px;
+        box-shadow: none;
+        border: 1px solid var(--border);
+      }
+      .photo-slide img { filter: none; }
+      .photo-slide::after { opacity: 1; transform: none; }
       .price-pills, .nearby-grid, .amenities-row, .form-grid { grid-template-columns: 1fr; }
       .full { grid-column: span 1; }
       .entrance-preview { grid-template-columns: 1fr; }
@@ -1220,24 +1271,80 @@
   </div>
 
   <script>
-    // 3-photo strip scroll buttons
-    document.querySelectorAll('.strip-wrap').forEach(wrap => {
-      const strip = wrap.querySelector('.photo-strip');
-      const prev = wrap.querySelector('.prev');
-      const next = wrap.querySelector('.next');
-      prev.addEventListener('click', () => strip.scrollBy({ left: -320, behavior: 'smooth' }));
-      next.addEventListener('click', () => strip.scrollBy({ left: 320, behavior: 'smooth' }));
-    });
-
-    // Lightbox on image click
+    // Accordion auto-sliding gallery (Senas namas inspired) + lightbox
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
-    document.querySelectorAll('.photo-slide img, .courtyard-card img, .entrance-preview img').forEach(img => {
-      img.addEventListener('click', () => {
-        lbImg.src = img.src;
-        lbImg.alt = img.alt;
-        lb.classList.add('open');
+    const openLightbox = (img) => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+    };
+
+    document.querySelectorAll('.strip-wrap').forEach((wrap, galleryIdx) => {
+      const strip = wrap.querySelector('.photo-strip');
+      const slides = Array.from(strip.querySelectorAll('.photo-slide'));
+      const prev = wrap.querySelector('.prev');
+      const next = wrap.querySelector('.next');
+      let current = 0;
+      let paused = false;
+
+      // Populate subtle captions from img alt text
+      slides.forEach((slide, i) => {
+        const img = slide.querySelector('img');
+        if (img && img.alt) {
+          const parts = img.alt.split('—');
+          slide.dataset.caption = (parts[1] ? parts[1].trim() : img.alt);
+        }
+        slide.addEventListener('mouseenter', () => {
+          if (window.innerWidth > 720) setActive(i);
+        });
+        slide.addEventListener('click', () => {
+          if (window.innerWidth <= 720 || slide.classList.contains('active')) {
+            openLightbox(img);
+          } else {
+            setActive(i);
+          }
+        });
       });
+
+      function setActive(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      }
+
+      setActive(0);
+
+      prev.addEventListener('click', () => {
+        if (window.innerWidth <= 720) {
+          strip.scrollBy({ left: -280, behavior: 'smooth' });
+        } else {
+          setActive(current - 1);
+        }
+      });
+      next.addEventListener('click', () => {
+        if (window.innerWidth <= 720) {
+          strip.scrollBy({ left: 280, behavior: 'smooth' });
+        } else {
+          setActive(current + 1);
+        }
+      });
+
+      wrap.addEventListener('mouseenter', () => { paused = true; });
+      wrap.addEventListener('mouseleave', () => { paused = false; });
+
+      // Staggered auto-slide every 3.6s so galleries feel alive and natural
+      setTimeout(() => {
+        setInterval(() => {
+          if (!paused && window.innerWidth > 720 && !lb.classList.contains('open')) {
+            setActive(current + 1);
+          }
+        }, 3600);
+      }, galleryIdx * 700);
+    });
+
+    // Lightbox for courtyard & entrance photos
+    document.querySelectorAll('.courtyard-card img, .entrance-preview img').forEach(img => {
+      img.addEventListener('click', () => openLightbox(img));
     });
     document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
     lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
