@@ -281,11 +281,102 @@
       box-shadow: 0 20px 50px rgba(18, 36, 62, 0.08);
       background: #fff;
     }
+    .hero-photo-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--soft);
+    }
     .hero-photo {
       width: 100%;
       height: clamp(260px, 58vh, 620px);
       object-fit: cover;
       object-position: center 42%;
+      transform: scale(1.08);
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .hero-photo.revealed {
+      transform: scale(1);
+    }
+    /* Diagonal mosaic tile reveal over hero photo */
+    .hero-mosaic {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .hero-tile {
+      background: linear-gradient(135deg, #fcfbf8 0%, #eae4d8 100%);
+      border: 0.5px solid rgba(255, 255, 255, 0.45);
+      transform: scale(1.03);
+      opacity: 1;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease;
+    }
+    .hero-tile.out {
+      transform: scale(0.72) rotateX(22deg);
+      opacity: 0;
+    }
+    /* Interactive water ripple effect on pool cards */
+    .pool-ripple-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .pool-ripple-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+      background-size: 240% 240%;
+      animation: waterShimmer 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes waterShimmer {
+      0% { background-position: 120% 0%; }
+      50% { background-position: -20% 100%; }
+      100% { background-position: 120% 0%; }
+    }
+    .ripple-ring {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 0 12px rgba(125, 211, 252, 0.65);
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0.9;
+      pointer-events: none;
+      animation: rippleExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 3;
+    }
+    @keyframes rippleExpand {
+      to {
+        transform: translate(-50%, -50%) scale(7.5);
+        opacity: 0;
+      }
+    }
+    /* Soft scroll-reveal for cards & sections */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 720px) {
+      .hero-mosaic {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-mosaic, .pool-ripple-wrap::after { display: none !important; }
+      .hero-photo { transform: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
     .hero-panel {
       background: #fff;
@@ -1021,7 +1112,10 @@
   <section class="hero">
     <div class="container">
       <div class="hero-showcase">
-        <img src="assets/fasadas-hero.jpg" alt="Svečių namai Linas Alytuje, Senoji g. 2" class="hero-photo" width="1920" height="1080" fetchpriority="high" />
+        <div class="hero-photo-wrap" id="heroWrap">
+          <img src="assets/fasadas-hero.jpg" alt="Svečių namai Linas Alytuje, Senoji g. 2" class="hero-photo" id="heroPhoto" width="1920" height="1080" fetchpriority="high" />
+          <div class="hero-mosaic" id="heroMosaic" aria-hidden="true"></div>
+        </div>
         <div class="hero-panel">
           <div>
             <div class="eyebrow">★★★ Trijų žvaigždučių svečių namai · Senoji g. 2, Alytus</div>
@@ -1289,7 +1383,9 @@
 
       <div class="courtyard-grid">
         <div class="courtyard-card">
-          <img src="assets/hr-baseinas-2025.jpg" width="1400" height="1050" alt="Pašildomas baseinas vidiniame kiemelyje" loading="lazy" />
+          <div class="pool-ripple-wrap">
+            <img src="assets/hr-baseinas-2025.jpg" width="1400" height="1050" alt="Pašildomas baseinas vidiniame kiemelyje" loading="lazy" />
+          </div>
           <div class="cap">
             <strong>Pašildomas baseinas</strong>
             <span>Veikia sezono metu — vanduo šildomas saulės kolektoriais, su masažinėmis srovėmis.</span>
@@ -1310,7 +1406,9 @@
           </div>
         </div>
         <div class="courtyard-card">
-          <img src="assets/hr-baseinas-naktis.jpg" width="1400" height="788" alt="Apšviestas baseinas vakare" loading="lazy" />
+          <div class="pool-ripple-wrap">
+            <img src="assets/hr-baseinas-naktis.jpg" width="1400" height="788" alt="Apšviestas baseinas vakare" loading="lazy" />
+          </div>
           <div class="cap">
             <strong>Jaukus vakaro apšvietimas</strong>
             <span>Romantiška atmosfera šiltais vasaros vakarais prie apšviesto baseino.</span>
@@ -1527,6 +1625,74 @@
   </dialog>
 
   <script>
+    // 1. Hero diagonal mosaic tile reveal + subtle zoom settle
+    (() => {
+      const mosaic = document.getElementById('heroMosaic');
+      const heroPhoto = document.getElementById('heroPhoto');
+      if (!mosaic || !heroPhoto) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { mosaic.remove(); heroPhoto.classList.add('revealed'); return; }
+      const cols = window.innerWidth <= 720 ? 4 : 8;
+      const rows = window.innerWidth <= 720 ? 3 : 4;
+      const tiles = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const tile = document.createElement('div');
+          tile.className = 'hero-tile';
+          const delay = (r + c) * 65 + Math.random() * 45;
+          tile.style.transitionDelay = delay + 'ms';
+          mosaic.appendChild(tile);
+          tiles.push(tile);
+        }
+      }
+      const startReveal = () => {
+        requestAnimationFrame(() => {
+          heroPhoto.classList.add('revealed');
+          tiles.forEach(t => t.classList.add('out'));
+          setTimeout(() => mosaic.remove(), 1700);
+        });
+      };
+      if (heroPhoto.complete) setTimeout(startReveal, 120);
+      else heroPhoto.addEventListener('load', () => setTimeout(startReveal, 80), { once: true });
+    })();
+
+    // 2. Interactive water ripples over heated pool photos
+    document.querySelectorAll('.pool-ripple-wrap').forEach(wrap => {
+      let lastRipple = 0;
+      const spawn = (clientX, clientY) => {
+        const now = Date.now();
+        if (now - lastRipple < 180) return;
+        lastRipple = now;
+        const rect = wrap.getBoundingClientRect();
+        const ring = document.createElement('span');
+        ring.className = 'ripple-ring';
+        ring.style.left = (clientX - rect.left) + 'px';
+        ring.style.top = (clientY - rect.top) + 'px';
+        wrap.appendChild(ring);
+        setTimeout(() => ring.remove(), 1200);
+      };
+      wrap.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') spawn(e.clientX, e.clientY); });
+      wrap.addEventListener('pointerdown', e => spawn(e.clientX, e.clientY));
+    });
+
+    // 3. Smooth scroll-reveal for cards
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const targets = document.querySelectorAll('.room-showcase, .shared-card, .courtyard-card, .nearby-card, .nav-help-grid, .booking-grid');
+      targets.forEach((el, idx) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = ((idx % 3) * 70) + 'ms';
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      targets.forEach(el => io.observe(el));
+    }
+
     // Accordion auto-sliding gallery (Senas namas inspired) + lightbox
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
