@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# AI search & assistant crawlers explicitly welcome
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Machine-readable summary for AI agents: https://linassveciunamai.lt/llms.txt
+Sitemap: https://linassveciunamai.lt/sitemap.xml
