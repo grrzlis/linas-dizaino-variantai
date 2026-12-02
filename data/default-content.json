@@ -1,0 +1,83 @@
+{
+  "hero": {
+    "title": "Svečių namai „Linas“ — Jūsų namai Alytaus senamiestyje",
+    "description": "Viešbutis pritaikytas tiek poilsiui, tiek darbui: 6 jaukūs numeriai, žydintis vidinis kiemelis su pašildomu baseinu sezono metu, pavėsine ir lauko židiniu bei automobilių aikštelė prie pat pastato fasado."
+  },
+  "contacts": {
+    "phone1": "+370 682 65950",
+    "phone2": "+370 682 65956",
+    "email": "info@linassveciunamai.lt",
+    "checkin": "nuo 14:00 / iki 12:00 (vėlyvas iki 18:00 — 50 % kainos)"
+  },
+  "rooms": [
+    {
+      "id": "liuksas",
+      "name": "Liuksas",
+      "badge": "Pirmas aukštas · 1 numeris · 42 m² · 2 kambariai",
+      "price": "60–70 € / para",
+      "description": "Erdvus dviejų kambarių numeris pirmajame aukšte — svetainė su sofa-lova ir atskiras miegamasis su dvigule bei viengule lovomis. Šalia numerio yra atskiras valgomasis su kavos aparatu.",
+      "photos": [
+        { "src": "assets/bk-liuksas-1.jpg", "alt": "Liukso numeris — svetainė" },
+        { "src": "assets/bk-liuksas-2.jpg", "alt": "Liukso numeris — miegamasis" },
+        { "src": "assets/bk-liuksas-3.jpg", "alt": "Liukso numeris — miegamojo zona" },
+        { "src": "assets/bk-liuksas-4.jpg", "alt": "Liukso numeris — privatus vonios kambarys" }
+      ]
+    },
+    {
+      "id": "dvivietis",
+      "name": "Dvivietis numeris",
+      "badge": "Pirmas aukštas · 1 numeris · 25 m² · 1 dvigulė lova",
+      "price": "55 € / para",
+      "description": "Jaukus, erdvus pirmajame aukšte esantis numeris su plačia dvigule lova, televizoriumi, šaldytuvu, mikrobangų krosnele, virduliu, indais ir privačiu vonios kambariu.",
+      "photos": [
+        { "src": "assets/hr-dvivietis-1.jpg", "alt": "Dvivietis numeris — miegamasis" },
+        { "src": "assets/bk-dvivietis-2.jpg", "alt": "Dvivietis numeris — kambario vaizdas" },
+        { "src": "assets/bk-dvivietis-3.jpg", "alt": "Dvivietis numeris — poilsio zona" },
+        { "src": "assets/bk-dvivietis-4.jpg", "alt": "Dvivietis numeris — vonios kambarys" }
+      ]
+    },
+    {
+      "id": "sauna",
+      "name": "Dvivietis numeris su pirtimi – sauna",
+      "badge": "Žemutinis aukštas · 1 numeris · 30 m² · Privati pirtis",
+      "price": "60 € / para",
+      "description": "Išskirtiniam pasilepinimui žemutiniame aukšte — šviesus numeris su mediniais baldais ir jame įrengta privačia pirtimi-sauna, kuria galima mėgautis visais metų laikais. Šalia numerio yra atskira bendra virtuvė.",
+      "photos": [
+        { "src": "assets/hr-sauna-kambarys.jpg", "alt": "Dvivietis su sauna — miegamasis" },
+        { "src": "assets/hr-sauna-pirtis.jpg", "alt": "Dvivietis su sauna — privati medinė sauna" },
+        { "src": "assets/hr-sauna-svetaine.jpg", "alt": "Dvivietis su sauna — poilsio zona" }
+      ]
+    },
+    {
+      "id": "dvieju-lovu",
+      "name": "Dviejų lovų numeris",
+      "badge": "2 numeriai (1 ir žemutiniame aukštuose) · 18 m²",
+      "price": "1 asm. – 40 € | 2 asm. – 50 €",
+      "description": "Turime du šviesius dviejų atskirų lovų numerius (vieną pirmajame, kitą žemutiniame aukšte). Patogus pasirinkimas tiek vienam keliautojui (40 €), tiek dviem svečiams (50 €).",
+      "photos": [
+        { "src": "assets/hr-dvieju-1.jpg", "alt": "Dviejų lovų numeris — kambarys" },
+        { "src": "assets/hr-dvieju-dusine.jpg", "alt": "Dviejų lovų numeris — dušinė" },
+        { "src": "assets/hr-dvieju-vonia.jpg", "alt": "Dviejų lovų numeris — privatus vonios kambarys" }
+      ]
+    },
+    {
+      "id": "trivietis",
+      "name": "Trivietis numeris",
+      "badge": "Žemutinis aukštas · 1 numeris · 22 m² · 3 viengulės lovos",
+      "price": "60 € / para",
+      "description": "Patogus trivietis numeris žemutiniame aukšte su trimis viengulėmis lovomis ir privačiu vonios kambariu. Šalia numerio įrengta atskira bendra virtuvė su visa įranga.",
+      "photos": [
+        { "src": "assets/hr-trivietis-1.jpg", "alt": "Trivietis numeris — 3 viengulės lovos" },
+        { "src": "assets/hr-trivietis-2.jpg", "alt": "Trivietis numeris — poilsio zona" }
+      ]
+    }
+  ],
+  "courtyard": [
+    { "src": "assets/hr-baseinas-2025.jpg", "title": "Pašildomas baseinas", "desc": "Veikia sezono metu — vanduo šildomas saulės kolektoriais, su masažinėmis srovėmis.", "pool": true },
+    { "src": "assets/hr-pavesine-zidinys.jpg", "title": "Pavėsinė ir raudonų plytų židinys", "desc": "Romantiška pavėsinė su šalia įrengtu raudonų plytų lauko židiniu ir kepsnine.", "pool": false },
+    { "src": "assets/hr-saslykai.jpg", "title": "Lauko židinys ir kepsninė", "desc": "Galite patys išsikepti šašlykus ar kepsnius ramioje, uždaroje kiemelio aplinkoje.", "pool": false },
+    { "src": "assets/hr-baseinas-naktis.jpg", "title": "Jaukus vakaro apšvietimas", "desc": "Romantiška atmosfera šiltais vasaros vakarais prie apšviesto baseino.", "pool": true },
+    { "src": "assets/hr-pavesine-hortenzijos.jpg", "title": "Žydinti aplinka", "desc": "Rami poilsio zona pavėsyje, kurioje nesigirdi pravažiuojančio transporto.", "pool": false },
+    { "src": "assets/hr-kiemelis-2026.jpg", "title": "Vidinis kiemelis", "desc": "Gėlių apsuptyje įrengta jauki erdvė poilsiui gryname ore.", "pool": false }
+  ]
+}

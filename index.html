@@ -1588,6 +1588,74 @@
   </dialog>
 
   <script>
+    // 0. Live content sync from Cloudflare KV (/api/content) or local demo preview (/admin/)
+    (() => {
+      const applyLiveContent = (data) => {
+        if (!data || !Array.isArray(data.rooms)) return;
+        const h1 = document.querySelector('.hero-panel h1');
+        const hp = document.querySelector('.hero-panel p');
+        if (h1 && data.hero?.title) h1.textContent = data.hero.title;
+        if (hp && data.hero?.description) hp.textContent = data.hero.description;
+
+        // Update rooms (title, badge, price, description, photos)
+        data.rooms.forEach(room => {
+          const card = document.getElementById(room.id);
+          if (!card) return;
+          const h3 = card.querySelector('h3');
+          const badge = card.querySelector('.count-badge');
+          const price = card.querySelector('.room-price-val');
+          const desc = card.querySelector('.room-desc');
+          if (h3) h3.textContent = room.name;
+          if (badge) badge.textContent = room.badge;
+          if (price) price.textContent = room.price;
+          if (desc) desc.textContent = room.description;
+          const strip = card.querySelector('.photo-strip');
+          if (strip && Array.isArray(room.photos) && room.photos.length) {
+            const mosaic = strip.querySelector('.mosaic-overlay');
+            strip.innerHTML = '';
+            room.photos.forEach((ph, idx) => {
+              const slide = document.createElement('div');
+              slide.className = 'photo-slide' + (idx === 0 ? ' active' : '');
+              const parts = (ph.alt || '').split('—');
+              slide.dataset.caption = parts[1] ? parts[1].trim() : (ph.alt || room.name);
+              const img = document.createElement('img');
+              img.src = ph.src;
+              img.alt = ph.alt || room.name;
+              img.loading = 'lazy';
+              slide.appendChild(img);
+              strip.appendChild(slide);
+            });
+            if (mosaic) strip.appendChild(mosaic);
+          }
+        });
+
+        // Update courtyard cards
+        const cGrid = document.querySelector('.courtyard-grid');
+        if (cGrid && Array.isArray(data.courtyard) && data.courtyard.length) {
+          cGrid.innerHTML = '';
+          data.courtyard.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'courtyard-card';
+            const imgHtml = `<img src="${item.src}" alt="${item.title || ''}" loading="lazy" />`;
+            div.innerHTML = `${item.pool ? `<div class="pool-ripple-wrap">${imgHtml}</div>` : imgHtml}<div class="cap"><strong>${item.title || ''}</strong><span>${item.desc || ''}</span></div>`;
+            cGrid.appendChild(div);
+          });
+        }
+      };
+
+      // Check local demo edits first (instant on GitHub Pages)
+      try {
+        const local = localStorage.getItem('linas_demo_content');
+        if (local) applyLiveContent(JSON.parse(local));
+      } catch (_) {}
+
+      // Fetch live Cloudflare KV content when deployed on Cloudflare Pages
+      fetch('/api/content', { cache: 'no-store' })
+        .then(r => (r.ok && (r.headers.get('content-type') || '').includes('application/json')) ? r.json() : null)
+        .then(d => { if (d && d.rooms) applyLiveContent(d); })
+        .catch(() => {});
+    })();
+
     // 1. Repeatable diagonal mosaic tile reveal on Hero + all photo sections (replays when scrolling back!)
     (() => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

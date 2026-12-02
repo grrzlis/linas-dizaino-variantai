@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Valdymo pultas — Svečių namai „Linas“</title>
+  <link rel="icon" href="../assets/logo-linas.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --navy: #1b3559;
+      --sky: #0088cc;
+      --green: #15803d;
+      --red: #b91c1c;
+      --text: #27272a;
+      --muted: #5c616a;
+      --border: #e5e0d5;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 38px; width: auto; }
+    .brand strong { font-size: 15px; color: var(--navy); display: block; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-save { background: var(--green); color: #fff; }
+    .btn-save:hover { background: #166534; }
+    .btn-sky { background: var(--sky); color: #fff; }
+    .btn-sky:hover { background: var(--navy); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--navy); }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-danger { background: #fef2f2; color: var(--red); border-color: #fecaca; }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+
+    .wrap { max-width: 1120px; margin: 28px auto 64px; padding: 0 20px; }
+
+    /* Login Box */
+    .login-card {
+      max-width: 440px;
+      margin: 72px auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: 0 12px 36px rgba(18, 36, 62, 0.08);
+      text-align: center;
+    }
+    .login-card img { height: 52px; margin: 0 auto 14px; }
+    .login-card h1 { font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+    .login-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .login-card input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d6d1c6;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .mode-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .panel { display: none; }
+    .panel.active { display: grid; gap: 20px; }
+
+    /* Cards & forms */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { font-size: 18px; color: var(--navy); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    label { font-size: 12.5px; font-weight: 600; color: var(--navy); }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d8d3c8;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      background: #fcfbf8;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--sky); background: #fff; }
+    .price-input { font-weight: 700 !important; color: var(--sky) !important; font-size: 16px !important; }
+
+    /* Photo manager */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .photo-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-meta { padding: 8px; display: grid; gap: 6px; }
+    .photo-meta input { font-size: 12px; padding: 6px 8px; }
+    .photo-tools { display: flex; justify-content: space-between; gap: 4px; }
+    .upload-box {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .upload-box:hover { border-color: var(--sky); background: #eff6ff; }
+    .upload-box input { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.ok { background: var(--green); }
+    .toast.err { background: var(--red); }
+
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .topbar { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-card">
+    <img src="../assets/logo-linas.png" alt="Svečių namai Linas" />
+    <h1>Svetainės valdymo pultas</h1>
+    <p>Prisijunkite norėdami keisti numerių kainas, tekstus ir nuotraukas.</p>
+    <form id="loginForm">
+      <input type="password" id="pwInput" placeholder="Įveskite slaptažodį" autocomplete="current-password" />
+      <button type="submit" class="btn btn-sky" style="width:100%;">Prisijungti</button>
+    </form>
+    <div id="demoOption" style="margin-top:16px; display:none;">
+      <p style="font-size:12px; margin-bottom:8px;">Šiuo metu esate peržiūros (GitHub Pages) versijoje — galite išbandyti pultą iš karto:</p>
+      <button type="button" id="enterDemoBtn" class="btn btn-outline" style="width:100%;">Atidaryti bandomąjį valdymo pultą →</button>
+    </div>
+  </div>
+
+  <div id="appView" style="display:none;">
+    <div class="topbar">
+      <div class="brand">
+        <img src="../assets/logo-linas.png" alt="Linas" />
+        <div>
+          <strong>Svečių namai „Linas“ — Valdymas</strong>
+          <span id="modeSubtitle">Pakeitimai išsaugomi tiesiai svetainėje</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a href="../index.html" target="_blank" class="btn btn-outline">Peržiūrėti svetainę ↗</a>
+        <button type="button" id="saveBtn" class="btn btn-save">✓ Išsaugoti pakeitimus</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="demoBanner" class="mode-banner" style="display:none;">
+        <span><strong>Bandomasis režimas (peržiūra):</strong> pakeitimai išsaugomi tik jūsų naršyklėje, kad galėtumėte išbandyti patogumą. Paleidus svetainę ant Cloudflare, viskas išsisaugos visiems lankytojams.</span>
+        <button type="button" id="resetDemoBtn" class="btn btn-sm btn-outline">Atkurti pradinius</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="rooms">1. Kainos ir 6 numeriai</button>
+        <button class="tab" data-tab="courtyard">2. Vidinis kiemelis</button>
+        <button class="tab" data-tab="general">3. Pagrindinė informacija</button>
+      </div>
+
+      <div id="tab-rooms" class="panel active"></div>
+      <div id="tab-courtyard" class="panel"></div>
+      <div id="tab-general" class="panel"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'linas_demo_content';
+    let state = null;
+    let isDemo = false;
+    let adminPassword = sessionStorage.getItem('linas_admin_pw') || '';
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg, type = 'ok') {
+      toastEl.textContent = msg;
+      toastEl.className = 'toast show ' + type;
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    function resolvePreviewSrc(src) {
+      if (!src) return '';
+      if (src.startsWith('data:') || src.startsWith('http') || src.startsWith('/')) return src;
+      return '../' + src;
+    }
+
+    // Auto-compress any phone/DSLR image in browser (max 1400px, JPEG 84%)
+    function compressImage(file, maxW = 1400) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(blob => {
+              resolve({ blob, dataUrl: canvas.toDataURL('image/jpeg', 0.82) });
+            }, 'image/jpeg', 0.84);
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadPhoto(file) {
+      showToast('Optimizuojama nuotrauka...', 'ok');
+      const { blob, dataUrl } = await compressImage(file, 1400);
+      if (isDemo) {
+        return dataUrl;
+      }
+      const fd = new FormData();
+      fd.append('file', blob, 'photo.jpg');
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + adminPassword },
+        body: fd
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Nepavyko įkelti nuotraukos');
+      return json.url;
+    }
+
+    async function loadContent() {
+      const defRes = await fetch('../data/default-content.json');
+      const defData = await defRes.json();
+
+      // Detect whether Cloudflare /api/content is live
+      try {
+        const apiRes = await fetch('/api/content', { cache: 'no-store' });
+        if (apiRes.ok && (apiRes.headers.get('content-type') || '').includes('application/json')) {
+          const apiData = await apiRes.json();
+          isDemo = false;
+          state = apiData.rooms ? apiData : defData;
+          return;
+        }
+      } catch (_) {}
+
+      // Fallback: Demo mode (GitHub Pages / local preview)
+      isDemo = true;
+      document.getElementById('demoOption').style.display = 'block';
+      const local = localStorage.getItem(STORAGE_KEY);
+      state = local ? JSON.parse(local) : defData;
+    }
+
+    function openApp() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('appView').style.display = 'block';
+      if (isDemo) {
+        document.getElementById('demoBanner').style.display = 'flex';
+        document.getElementById('modeSubtitle').textContent = 'Bandomasis režimas (išsaugoma naršyklėje)';
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      renderRooms();
+      renderCourtyard();
+      renderGeneral();
+    }
+
+    function renderRooms() {
+      const box = document.getElementById('tab-rooms');
+      box.innerHTML = '';
+      state.rooms.forEach((room, rIdx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-head">
+            <h2>${room.name}</h2>
+            <span style="font-size:12px; color:var(--muted);">Numerių nuotraukos: ${room.photos.length}</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Kaina (pvz. 60 € / para arba 60–70 € / para)</label>
+              <input type="text" class="price-input" value="${esc(room.price)}" data-r="${rIdx}" data-k="price" />
+            </div>
+            <div class="field">
+              <label>Numerio pavadinimas</label>
+              <input type="text" value="${esc(room.name)}" data-r="${rIdx}" data-k="name" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Aukštas ir dydis (žyma šalia pavadinimo)</label>
+            <input type="text" value="${esc(room.badge)}" data-r="${rIdx}" data-k="badge" />
+          </div>
+          <div class="field">
+            <label>Aprašymas</label>
+            <textarea rows="2" data-r="${rIdx}" data-k="description">${esc(room.description)}</textarea>
+          </div>
+          <label>Numerio nuotraukos (galite keisti eiliškumą, trinti arba įkelti naują)</label>
+          <div class="photos-grid" id="rphotos-${rIdx}"></div>
+        `;
+        box.appendChild(card);
+
+        card.querySelectorAll('[data-r]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            state.rooms[rIdx][inp.dataset.k] = inp.value;
+          });
+        });
+
+        const pg = card.querySelector(`#rphotos-${rIdx}`);
+        room.photos.forEach((ph, pIdx) => {
+          const item = document.createElement('div');
+          item.className = 'photo-item';
+          item.innerHTML = `
+            <img src="${resolvePreviewSrc(ph.src)}" alt="" />
+            <div class="photo-meta">
+              <input type="text" value="${esc(ph.alt)}" placeholder="Nuotraukos aprašymas" />
+              <div class="photo-tools">
+                <div>
+                  <button type="button" class="btn btn-sm btn-outline mv-l" ${pIdx === 0 ? 'disabled' : ''}>←</button>
+                  <button type="button" class="btn btn-sm btn-outline mv-r" ${pIdx === room.photos.length - 1 ? 'disabled' : ''}>→</button>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger del">✕</button>
+              </div>
+            </div>
+          `;
+          item.querySelector('input').addEventListener('input', e => { ph.alt = e.target.value; });
+          item.querySelector('.mv-l').addEventListener('click', () => {
+            [room.photos[pIdx - 1], room.photos[pIdx]] = [room.photos[pIdx], room.photos[pIdx - 1]];
+            renderRooms();
+          });
+          item.querySelector('.mv-r').addEventListener('click', () => {
+            [room.photos[pIdx + 1], room.photos[pIdx]] = [room.photos[pIdx], room.photos[pIdx + 1]];
+            renderRooms();
+          });
+          item.querySelector('.del').addEventListener('click', () => {
+            room.photos.splice(pIdx, 1);
+            renderRooms();
+          });
+          pg.appendChild(item);
+        });
+
+        const up = document.createElement('label');
+        up.className = 'upload-box';
+        up.innerHTML = `+ Pridėti nuotrauką<input type="file" accept="image/*" />`;
+        up.querySelector('input').addEventListener('change', async e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            const url = await uploadPhoto(file);
+            room.photos.push({ src: url, alt: `${room.name} — nuotrauka` });
+            renderRooms();
+            showToast('Nuotrauka pridėta! Nepamirškite paspausti „Išsaugoti pakeitimus“.');
+          } catch (err) {
+            showToast(err.message, 'err');
+          }
+        });
+        pg.appendChild(up);
+      });
+    }
+
+    function renderCourtyard() {
+      const box = document.getElementById('tab-courtyard');
+      box.innerHTML = `<div class="card"><div class="card-head"><h2>Vidinio kiemelio nuotraukos ir aprašymai</h2></div><div class="photos-grid" id="cphotos" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));"></div></div>`;
+      const pg = box.querySelector('#cphotos');
+      state.courtyard.forEach((c, idx) => {
+        const item = document.createElement('div');
+        item.className = 'photo-item';
+        item.innerHTML = `
+          <img src="${resolvePreviewSrc(c.src)}" alt="" />
+          <div class="photo-meta">
+            <input type="text" class="c-title" value="${esc(c.title)}" placeholder="Pavadinimas" />
+            <input type="text" class="c-desc" value="${esc(c.desc)}" placeholder="Trumpas aprašymas" />
+            <div class="photo-tools">
+              <div>
+                <button type="button" class="btn btn-sm btn-outline mv-l" ${idx === 0 ? 'disabled' : ''}>←</button>
+                <button type="button" class="btn btn-sm btn-outline mv-r" ${idx === state.courtyard.length - 1 ? 'disabled' : ''}>→</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger del">✕</button>
+            </div>
+          </div>
+        `;
+        item.querySelector('.c-title').addEventListener('input', e => { c.title = e.target.value; });
+        item.querySelector('.c-desc').addEventListener('input', e => { c.desc = e.target.value; });
+        item.querySelector('.mv-l').addEventListener('click', () => {
+          [state.courtyard[idx - 1], state.courtyard[idx]] = [state.courtyard[idx], state.courtyard[idx - 1]];
+          renderCourtyard();
+        });
+        item.querySelector('.mv-r').addEventListener('click', () => {
+          [state.courtyard[idx + 1], state.courtyard[idx]] = [state.courtyard[idx], state.courtyard[idx + 1]];
+          renderCourtyard();
+        });
+        item.querySelector('.del').addEventListener('click', () => {
+          state.courtyard.splice(idx, 1);
+          renderCourtyard();
+        });
+        pg.appendChild(item);
+      });
+
+      const up = document.createElement('label');
+      up.className = 'upload-box';
+      up.innerHTML = `+ Pridėti kiemelio nuotrauką<input type="file" accept="image/*" />`;
+      up.querySelector('input').addEventListener('change', async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const url = await uploadPhoto(file);
+          state.courtyard.push({ src: url, title: 'Vidinis kiemelis', desc: 'Poilsio erdvė svečiams.', pool: false });
+          renderCourtyard();
+          showToast('Nuotrauka pridėta! Paspauskite „Išsaugoti pakeitimus“.');
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+      pg.appendChild(up);
+    }
+
+    function renderGeneral() {
+      const box = document.getElementById('tab-general');
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-head"><h2>Pagrindinis puslapis ir kontaktai</h2></div>
+          <div class="field">
+            <label>Pagrindinė antraštė po fasado nuotrauka</label>
+            <input type="text" id="g-title" value="${esc(state.hero.title)}" />
+          </div>
+          <div class="field">
+            <label>Pagrindinis aprašymas</label>
+            <textarea rows="3" id="g-desc">${esc(state.hero.description)}</textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Telefonas 1</label><input type="text" id="g-p1" value="${esc(state.contacts.phone1)}" /></div>
+            <div class="field"><label>Telefonas 2</label><input type="text" id="g-p2" value="${esc(state.contacts.phone2)}" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>El. paštas</label><input type="email" id="g-em" value="${esc(state.contacts.email)}" /></div>
+            <div class="field"><label>Atvykimas ir išvykimas</label><input type="text" id="g-ch" value="${esc(state.contacts.checkin)}" /></div>
+          </div>
+        </div>
+      `;
+      box.querySelector('#g-title').addEventListener('input', e => state.hero.title = e.target.value);
+      box.querySelector('#g-desc').addEventListener('input', e => state.hero.description = e.target.value);
+      box.querySelector('#g-p1').addEventListener('input', e => state.contacts.phone1 = e.target.value);
+      box.querySelector('#g-p2').addEventListener('input', e => state.contacts.phone2 = e.target.value);
+      box.querySelector('#g-em').addEventListener('input', e => state.contacts.email = e.target.value);
+      box.querySelector('#g-ch').addEventListener('input', e => state.contacts.checkin = e.target.value);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        t.classList.add('active');
+        document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const pw = document.getElementById('pwInput').value.trim();
+      if (isDemo) { openApp(); return; }
+      if (!pw) { showToast('Įveskite slaptažodį', 'err'); return; }
+      adminPassword = pw;
+      sessionStorage.setItem('linas_admin_pw', pw);
+      // Verify password via lightweight PUT check or open & verify on save
+      openApp();
+      showToast('Prisijungta! Galite redaguoti turinį.');
+    });
+
+    document.getElementById('enterDemoBtn').addEventListener('click', () => openApp());
+
+    document.getElementById('resetDemoBtn').addEventListener('click', async () => {
+      localStorage.removeItem(STORAGE_KEY);
+      await loadContent();
+      renderAll();
+      showToast('Atkurti pradiniai duomenys.');
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      try {
+        if (isDemo) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          showToast('Išsaugota bandomajame režime! Spauskite „Peržiūrėti svetainę“.');
+          return;
+        }
+        const res = await fetch('/api/content', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + adminPassword
+          },
+          body: JSON.stringify(state)
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          if (res.status === 401) {
+            sessionStorage.removeItem('linas_admin_pw');
+            document.getElementById('appView').style.display = 'none';
+            document.getElementById('loginView').style.display = 'block';
+          }
+          throw new Error(json.error || 'Nepavyko išsaugoti');
+        }
+        showToast('✓ Pakeitimai išsaugoti ir jau matomi svetainėje!');
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    });
+
+    loadContent().then(() => {
+      if (!isDemo && adminPassword) openApp();
+    });
+  </script>
+</body>
+</html>
