@@ -298,13 +298,15 @@
     .hero-photo.revealed {
       transform: scale(1);
     }
-    /* Diagonal mosaic tile reveal over hero photo */
-    .hero-mosaic {
+    /* Reusable diagonal mosaic tile reveal for hero & all photo blocks */
+    .mosaic-host {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-mosaic, .mosaic-overlay {
       position: absolute;
       inset: 0;
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      grid-template-rows: repeat(4, 1fr);
       pointer-events: none;
       z-index: 4;
     }
@@ -313,7 +315,11 @@
       border: 0.5px solid rgba(255, 255, 255, 0.45);
       transform: scale(1.03);
       opacity: 1;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.58s ease;
+      will-change: transform, opacity;
+    }
+    .mosaic-reset .hero-tile {
+      transition: none !important;
     }
     .hero-tile.out {
       transform: scale(0.72) rotateX(22deg);
@@ -367,14 +373,8 @@
       opacity: 1;
       transform: translateY(0);
     }
-    @media (max-width: 720px) {
-      .hero-mosaic {
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: repeat(3, 1fr);
-      }
-    }
     @media (prefers-reduced-motion: reduce) {
-      .hero-mosaic, .pool-ripple-wrap::after { display: none !important; }
+      .hero-mosaic, .mosaic-overlay, .pool-ripple-wrap::after { display: none !important; }
       .hero-photo { transform: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
@@ -1625,35 +1625,96 @@
   </dialog>
 
   <script>
-    // 1. Hero diagonal mosaic tile reveal + subtle zoom settle
+    // 1. Repeatable diagonal mosaic tile reveal on Hero + all photo sections (replays when scrolling back!)
     (() => {
-      const mosaic = document.getElementById('heroMosaic');
-      const heroPhoto = document.getElementById('heroPhoto');
-      if (!mosaic || !heroPhoto) return;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) { mosaic.remove(); heroPhoto.classList.add('revealed'); return; }
-      const cols = window.innerWidth <= 720 ? 4 : 8;
-      const rows = window.innerWidth <= 720 ? 3 : 4;
-      const tiles = [];
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const tile = document.createElement('div');
-          tile.className = 'hero-tile';
-          const delay = (r + c) * 65 + Math.random() * 45;
-          tile.style.transitionDelay = delay + 'ms';
-          mosaic.appendChild(tile);
-          tiles.push(tile);
+      const heroPhoto = document.getElementById('heroPhoto');
+      const oldHeroMosaic = document.getElementById('heroMosaic');
+      if (oldHeroMosaic) oldHeroMosaic.remove();
+      if (reduced) { if (heroPhoto) heroPhoto.classList.add('revealed'); return; }
+
+      const isMobile = window.innerWidth <= 720;
+      const attachMosaic = (host, cols, rows, isHero = false) => {
+        if (!host) return null;
+        host.classList.add('mosaic-host');
+        const overlay = document.createElement('div');
+        overlay.className = 'mosaic-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        overlay.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+        const tiles = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const tile = document.createElement('div');
+            tile.className = 'hero-tile';
+            const step = isHero ? 60 : 52;
+            tile.style.transitionDelay = ((r + c) * step + Math.random() * 35) + 'ms';
+            overlay.appendChild(tile);
+            tiles.push(tile);
+          }
         }
-      }
-      const startReveal = () => {
-        requestAnimationFrame(() => {
-          heroPhoto.classList.add('revealed');
-          tiles.forEach(t => t.classList.add('out'));
-          setTimeout(() => mosaic.remove(), 1700);
-        });
+        host.appendChild(overlay);
+        return { host, overlay, tiles, isHero };
       };
-      if (heroPhoto.complete) setTimeout(startReveal, 120);
-      else heroPhoto.addEventListener('load', () => setTimeout(startReveal, 80), { once: true });
+
+      const items = [];
+      const heroWrap = document.getElementById('heroWrap');
+      if (heroWrap) items.push(attachMosaic(heroWrap, isMobile ? 4 : 8, isMobile ? 3 : 4, true));
+
+      document.querySelectorAll('.photo-strip').forEach(el => {
+        items.push(attachMosaic(el, isMobile ? 4 : 8, isMobile ? 2 : 3));
+      });
+      document.querySelectorAll('.courtyard-card, .entrance-photo-card').forEach(card => {
+        // Wrap direct img if not already inside pool-ripple-wrap
+        let target = card.querySelector('.pool-ripple-wrap');
+        if (!target) {
+          const img = card.querySelector('img');
+          if (img) {
+            target = document.createElement('div');
+            target.className = 'mosaic-host';
+            img.parentNode.insertBefore(target, img);
+            target.appendChild(img);
+          }
+        }
+        if (target) items.push(attachMosaic(target, isMobile ? 4 : 5, 3));
+      });
+      document.querySelectorAll('.shared-card').forEach(card => {
+        const img = card.querySelector('img');
+        if (img) {
+          const wrap = document.createElement('div');
+          wrap.className = 'mosaic-host';
+          wrap.style.height = '100%';
+          img.parentNode.insertBefore(wrap, img);
+          wrap.appendChild(img);
+          items.push(attachMosaic(wrap, 4, 3));
+        }
+      });
+
+      const ioMosaic = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const item = entry.target._mosaicItem;
+          if (!item) return;
+          if (entry.isIntersecting) {
+            item.overlay.classList.remove('mosaic-reset');
+            // Force reflow so transition always replays cleanly
+            void item.overlay.offsetWidth;
+            requestAnimationFrame(() => {
+              item.tiles.forEach(t => t.classList.add('out'));
+              if (item.isHero && heroPhoto) heroPhoto.classList.add('revealed');
+            });
+          } else {
+            // Reset instantly while completely off-screen so it replays on return!
+            item.overlay.classList.add('mosaic-reset');
+            item.tiles.forEach(t => t.classList.remove('out'));
+            if (item.isHero && heroPhoto) heroPhoto.classList.remove('revealed');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      items.filter(Boolean).forEach(item => {
+        item.host._mosaicItem = item;
+        ioMosaic.observe(item.host);
+      });
     })();
 
     // 2. Interactive water ripples over heated pool photos
