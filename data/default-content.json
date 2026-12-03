@@ -14,7 +14,7 @@
       "id": "liuksas",
       "name": "Liuksas",
       "badge": "Pirmas aukštas · 1 numeris · 42 m² · 2 kambariai",
-      "price": "60–70 € / para",
+      "price": "60–70 €",
       "description": "Erdvus dviejų kambarių numeris pirmajame aukšte — svetainė su sofa-lova ir atskiras miegamasis su dvigule bei viengule lovomis. Šalia numerio yra atskiras valgomasis su kavos aparatu.",
       "photos": [
         { "src": "assets/bk-liuksas-1.jpg", "alt": "Liukso numeris — svetainė" },
@@ -27,7 +27,7 @@
       "id": "dvivietis",
       "name": "Dvivietis numeris",
       "badge": "Pirmas aukštas · 1 numeris · 25 m² · 1 dvigulė lova",
-      "price": "55 € / para",
+      "price": "55 €",
       "description": "Jaukus, erdvus pirmajame aukšte esantis numeris su plačia dvigule lova, televizoriumi, šaldytuvu, mikrobangų krosnele, virduliu, indais ir privačiu vonios kambariu.",
       "photos": [
         { "src": "assets/hr-dvivietis-1.jpg", "alt": "Dvivietis numeris — miegamasis" },
@@ -40,7 +40,7 @@
       "id": "sauna",
       "name": "Dvivietis numeris su pirtimi – sauna",
       "badge": "Žemutinis aukštas · 1 numeris · 30 m² · Privati pirtis",
-      "price": "60 € / para",
+      "price": "60 €",
       "description": "Išskirtiniam pasilepinimui žemutiniame aukšte — šviesus numeris su mediniais baldais ir jame įrengta privačia pirtimi-sauna, kuria galima mėgautis visais metų laikais. Šalia numerio yra atskira bendra virtuvė.",
       "photos": [
         { "src": "assets/hr-sauna-kambarys.jpg", "alt": "Dvivietis su sauna — miegamasis" },
@@ -64,7 +64,7 @@
       "id": "trivietis",
       "name": "Trivietis numeris",
       "badge": "Žemutinis aukštas · 1 numeris · 22 m² · 3 viengulės lovos",
-      "price": "60 € / para",
+      "price": "60 €",
       "description": "Patogus trivietis numeris žemutiniame aukšte su trimis viengulėmis lovomis ir privačiu vonios kambariu. Šalia numerio įrengta atskira bendra virtuvė su visa įranga.",
       "photos": [
         { "src": "assets/hr-trivietis-1.jpg", "alt": "Trivietis numeris — 3 viengulės lovos" },
