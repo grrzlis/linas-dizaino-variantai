@@ -13,9 +13,9 @@
     {
       "id": "liuksas",
       "name": "Liuksas",
-      "badge": "Pirmas aukštas · 1 numeris · 42 m² · 2 kambariai",
+      "badge": "1 numeris · 42 m² · 2 kambariai",
       "price": "60–70 €",
-      "description": "Erdvus dviejų kambarių numeris pirmajame aukšte — svetainė su sofa-lova ir atskiras miegamasis su dvigule bei viengule lovomis. Šalia numerio yra atskiras valgomasis su kavos aparatu.",
+      "description": "Erdvus dviejų kambarių numeris — svetainė su sofa-lova ir atskiras miegamasis su dvigule bei viengule lovomis, privatus vonios kambarys.",
       "photos": [
         { "src": "assets/bk-liuksas-1.jpg", "alt": "Liukso numeris — svetainė" },
         { "src": "assets/bk-liuksas-2.jpg", "alt": "Liukso numeris — miegamasis" },
@@ -26,9 +26,9 @@
     {
       "id": "dvivietis",
       "name": "Dvivietis numeris",
-      "badge": "Pirmas aukštas · 1 numeris · 25 m² · 1 dvigulė lova",
+      "badge": "1 numeris · 25 m² · 1 dvigulė lova",
       "price": "55 €",
-      "description": "Jaukus, erdvus pirmajame aukšte esantis numeris su plačia dvigule lova, televizoriumi, šaldytuvu, mikrobangų krosnele, virduliu, indais ir privačiu vonios kambariu.",
+      "description": "Jaukus, erdvus numeris su plačia dvigule lova, televizoriumi, šaldytuvu, mikrobangų krosnele, virduliu, indais ir privačiu vonios kambariu.",
       "photos": [
         { "src": "assets/hr-dvivietis-1.jpg", "alt": "Dvivietis numeris — miegamasis" },
         { "src": "assets/bk-dvivietis-2.jpg", "alt": "Dvivietis numeris — kambario vaizdas" },
@@ -39,9 +39,9 @@
     {
       "id": "sauna",
       "name": "Dvivietis numeris su pirtimi – sauna",
-      "badge": "Žemutinis aukštas · 1 numeris · 30 m² · Privati pirtis",
+      "badge": "1 numeris · 30 m² · Privati pirtis",
       "price": "60 €",
-      "description": "Išskirtiniam pasilepinimui žemutiniame aukšte — šviesus numeris su mediniais baldais ir jame įrengta privačia pirtimi-sauna, kuria galima mėgautis visais metų laikais. Šalia numerio yra atskira bendra virtuvė.",
+      "description": "Išskirtiniam pasilepinimui — šviesus numeris su mediniais baldais ir jame įrengta privačia pirtimi-sauna, kuria galima mėgautis visais metų laikais.",
       "photos": [
         { "src": "assets/hr-sauna-kambarys.jpg", "alt": "Dvivietis su sauna — miegamasis" },
         { "src": "assets/hr-sauna-pirtis.jpg", "alt": "Dvivietis su sauna — privati medinė sauna" },
@@ -51,9 +51,9 @@
     {
       "id": "dvieju-lovu",
       "name": "Dviejų lovų numeris",
-      "badge": "2 numeriai (1 ir žemutiniame aukštuose) · 18 m²",
+      "badge": "2 numeriai · 18 m² · 2 viengulės lovos",
       "price": "1 asm. – 40 € | 2 asm. – 50 €",
-      "description": "Turime du šviesius dviejų atskirų lovų numerius (vieną pirmajame, kitą žemutiniame aukšte). Patogus pasirinkimas tiek vienam keliautojui (40 €), tiek dviem svečiams (50 €).",
+      "description": "Turime du šviesius dviejų atskirų lovų numerius. Patogus pasirinkimas tiek vienam keliautojui (40 €), tiek dviem svečiams (50 €).",
       "photos": [
         { "src": "assets/hr-dvieju-1.jpg", "alt": "Dviejų lovų numeris — kambarys" },
         { "src": "assets/hr-dvieju-dusine.jpg", "alt": "Dviejų lovų numeris — dušinė" },
@@ -63,9 +63,9 @@
     {
       "id": "trivietis",
       "name": "Trivietis numeris",
-      "badge": "Žemutinis aukštas · 1 numeris · 22 m² · 3 viengulės lovos",
+      "badge": "1 numeris · 22 m² · 3 viengulės lovos",
       "price": "60 €",
-      "description": "Patogus trivietis numeris žemutiniame aukšte su trimis viengulėmis lovomis ir privačiu vonios kambariu. Šalia numerio įrengta atskira bendra virtuvė su visa įranga.",
+      "description": "Patogus trivietis numeris su trimis viengulėmis lovomis ir privačiu vonios kambariu.",
       "photos": [
         { "src": "assets/hr-trivietis-1.jpg", "alt": "Trivietis numeris — 3 viengulės lovos" },
         { "src": "assets/hr-trivietis-2.jpg", "alt": "Trivietis numeris — poilsio zona" }
